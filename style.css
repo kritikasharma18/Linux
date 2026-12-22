@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#eef5f4;color:#10262b;font-family:"Segoe UI",Verdana,system-ui,sans-serif}
+header{text-align:center;padding:18px;background:#0f4c52;color:#fff;font-size:1.5rem;font-weight:700;border-bottom:6px solid #f2b134}
+button{font:inherit;cursor:pointer;border:1px solid #9cc3c0;background:#fff;color:#10262b}
+button:hover{border-color:#0f4c52}
+button:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+button.on{background:#0f4c52;border-color:#0f4c52;color:#fff;font-weight:700}
+/* question area on the left, assignment list on the right, question buttons at the bottom */
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:minmax(0,1fr);grid-template-areas:"view list"}
+#list{grid-area:list;overflow-y:auto;background:#d8ebe9;border-left:4px solid #0f4c52}
+#list button{display:block;width:100%;padding:14px;text-align:left;font-size:.85rem;border:0;border-bottom:1px solid #9cc3c0;background:transparent}
+#list button.on{background:#0f4c52}
+main{grid-area:view;min-width:0;overflow-y:auto;display:flex;flex-direction:column;padding:0 24px}
+main>*{flex-shrink:0}
+h2{margin:0 -24px 20px;padding:24px;background:#fff;border-bottom:1px solid #c5dedb;text-align:center;font-size:1.2rem}
+#label,main>div:not([id]){margin-bottom:6px;font-weight:700;color:#0f4c52}
+pre{margin:0 0 18px;padding:16px;overflow:auto;border-radius:8px;font-family:Consolas,monospace}
+#cmd{background:#0d2b30;color:#d9f5f0}
+#out{background:#fff8e8;border:1px solid #f2b134}
+#tabs{order:1;position:sticky;bottom:0;margin:auto -24px 0;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:#fff;border-top:1px solid #c5dedb}
+#tabs button{min-width:44px;padding:8px 12px;border-radius:20px;font-size:.8rem}
+@media (max-width:700px){
+.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:170px minmax(0,1fr);grid-template-areas:"list" "view"}
+#list{border-left:0;border-bottom:4px solid #0f4c52}
+main{padding:0 14px}
+h2{margin:0 -14px 16px;padding:16px}
+#tabs{margin:auto -14px 0}
+}
